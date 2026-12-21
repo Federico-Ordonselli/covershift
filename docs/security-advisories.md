@@ -10,6 +10,23 @@ production dependencies; every such failure gets an entry here.
 | ---------------------------------------------------- | --------------------- | ---------------------------------------------------------------- |
 | `'@nestjs/platform-express>multer': ^2.5.0` override | `pnpm-workspace.yaml` | a `@nestjs/platform-express` release depends on `multer >=2.5.0` |
 
+## 2026-12-14: react-router, base image
+
+- **Found by:** scheduled audit, run
+  [49409700462](https://github.com/Federico-Ordonselli/covershift/actions/runs/49409700462)
+  (react-router), and the Trivy scan on open pull requests (base image).
+
+| Advisory                                                                                                                                | Severity | Package      | Path                      | Vulnerable | Fixed |
+| --------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------------ | ------------------------- | ---------- | ----- |
+| [GHSA-2rq8-3rm6-2w8f](https://github.com/advisories/GHSA-2rq8-3rm6-2w8f): DoS via route-manifest path expansion during SSR              | high     | react-router | `apps/web > react-router` | 8.4.0      | 8.5.1 |
+| [GHSA-qhgm-jj2j-75wj](https://github.com/advisories/GHSA-qhgm-jj2j-75wj): prototype pollution in the vendored turbo-stream deserializer | high     | react-router | `apps/web > react-router` | 8.4.0      | 8.5.1 |
+
+**Fix.**
+
+- **react-router:** `^8.5.1`, resolved to 8.5.5.
+- **Base image:** new `distroless/nodejs24-debian13` digest, which includes the fixed Debian
+  packages (glibc, openssl, zstd, zlib) that Trivy reported.
+
 ## 2026-10-26: body-parser, multer, fast-uri
 
 - **Found by:** scheduled audit, run
